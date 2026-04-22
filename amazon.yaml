@@ -1,0 +1,46 @@
+gpu_id: '0'
+log_wandb: False
+
+hidden_size: 64    
+n_layers: 1     
+loss_type: 'CE'    
+
+
+layer_norm_eps: 1e-12
+n_heads: 1
+#mamba
+dropout_prob: 0.5  
+d_state: 32    
+d_conv: 4    
+expand: 2              
+#Swa
+Causal: True
+#window_size: 10
+window_size: 30
+
+MAX_ITEM_LIST_LENGTH: 50   
+# 'categories',
+selected_features: ['title', 'categories', 'price']
+pooling_mode: 'mean'
+load_col:
+    inter: [user_id, item_id, timestamp]
+    item: [item_id, title, categories, price]
+
+user_inter_num_interval: "[5,inf)"
+item_inter_num_interval: "[5,inf)"
+
+# training settings
+epochs: 300
+train_batch_size: 2048
+learner: adam
+learning_rate: 0.001
+eval_step: 1
+stopping_step: 10
+train_neg_sample_args: ~
+initializer_range: 0.02    
+
+metrics: ["Hit","NDCG","MRR"]
+topk: [5,10, 20]
+valid_metric: NDCG@10
+eval_batch_size: 4096
+weight_decay: 0.0
