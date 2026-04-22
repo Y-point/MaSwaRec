@@ -6,6 +6,7 @@
   
 
 ### Run MaSwaRec
+Please run this code in RecBole
 
 ```python run_recbole.py --model=MaSwaRec --dataset=ml-1m  --config_files=ml.yaml```  
 
